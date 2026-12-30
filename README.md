@@ -1,5 +1,7 @@
 # orberad-auto-group
 
+<img src="docs/orberad.svg" align="right" width="72" alt="The logo of Orberad">
+
 Orberad places agents in groups by rules, by their siblings and by their repository. For the
 agents that no rule places, this plugin asks a model you name which group the work belongs to, or
 what a new group should be called. A plugin for [Orberad](https://github.com/Vasissualiyp/orberad).
