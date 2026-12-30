@@ -1,0 +1,28 @@
+manifest = 1
+id = "auto-group"
+name = "Auto group"
+version = "0.1.0"
+description = "A model suggests the group of agents that no rule places."
+license = "AGPL-3.0-or-later"
+
+[requires]
+core = ">=1.12,<2"
+
+[optional]
+
+[python]
+dependencies = []
+
+[system]
+commands = []
+services = [
+  { name = "model server", reason = "an OpenAI- or Ollama-compatible HTTP server that classifies agents (or use model.command)", optional = true, setting = "model.url" },
+]
+
+[uses]
+network = ["HTTP(S) POST to the model server named in [plugins.auto-group.model] url"]
+files = ["<state>/plugins/auto-group/state.json", "a key file named by model.key_file (read only)", "a temporary empty directory per command call"]
+programs = ["the command named in model.command, when set (e.g. a coding harness in one-shot mode)"]
+
+[entry]
+python = "actl_auto_group:contributor"
