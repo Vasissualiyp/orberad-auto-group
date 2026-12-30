@@ -5,11 +5,11 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.testing import plugins
-from agentctl_core.testing.web import ServerProcess, pair
+from orberad.kernel.paths import Paths
+from orberad.testing import plugins
+from orberad.testing.web import ServerProcess, pair
 
-from actl_auto_group import config
+from orberad_auto_group import config
 
 TREE = Path(__file__).resolve().parent.parent
 MODEL = """[plugins.auto-group.model]
@@ -57,8 +57,8 @@ def test_every_property_is_described() -> None:
 
 def test_a_save_is_read_by_the_next_boot() -> None:
     home = plugins.home_with(TREE)
-    Paths.from_env({"ACTL_HOME": str(home)}).config_file.write_text(MODEL)
-    with ServerProcess(env={"ACTL_HOME": str(home)}) as server:
+    Paths.from_env({"ORBERAD_HOME": str(home)}).config_file.write_text(MODEL)
+    with ServerProcess(env={"ORBERAD_HOME": str(home)}) as server:
         session = pair(server.url, server.pair_link)
 
         def save(values: dict) -> int:

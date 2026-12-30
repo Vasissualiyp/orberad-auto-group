@@ -11,8 +11,8 @@ import pytest
 
 pytest.importorskip("playwright.sync_api")
 
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.testing import browser, web
+from orberad.kernel.paths import Paths
+from orberad.testing import browser, web
 from playwright.sync_api import expect
 
 from fakes.model import FakeModel
@@ -26,8 +26,8 @@ _FETCH = """async ([path, body]) => {
   const session = await (await fetch('/api/session')).json();
   const init = body === null ? {} : {
     method: 'POST',
-    headers: {'content-type': 'application/json', 'x-actl-csrf': session.csrf,
-              'x-actl-via': 'click'},
+    headers: {'content-type': 'application/json', 'x-orberad-csrf': session.csrf,
+              'x-orberad-via': 'click'},
     body: JSON.stringify(body),
   };
   const answer = await fetch(path, init);
@@ -45,7 +45,7 @@ def configure(url: str) -> None:
     paths = Paths.from_env()
     paths.config_dir.mkdir(parents=True, exist_ok=True)
     paths.config_file.write_text(
-        '[plugins]\nextra = ["actl_auto_group:contributor"]\n'
+        '[plugins]\nextra = ["orberad_auto_group:contributor"]\n'
         "[plugins.auto-group]\nenabled = true\ninterval_s = 10\n"
         '[plugins.auto-group.model]\nkind = "http"\n'
         f'url = "{url}"\nmodel = "a-small-model"\n'

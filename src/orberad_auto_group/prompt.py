@@ -9,10 +9,10 @@ import re
 from collections.abc import Mapping
 from typing import Any
 
-from agentctl_core.kernel import redact
-from agentctl_core.model.types import Group, Registry
+from orberad.kernel import redact
+from orberad.model.types import Group, Registry
 
-from actl_auto_group import oneshot
+from orberad_auto_group import oneshot
 
 PROMPT_MAX = 4096
 NAME_RE = re.compile(r"[\w .&+-]{2,40}")

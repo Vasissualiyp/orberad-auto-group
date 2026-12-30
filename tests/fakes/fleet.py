@@ -5,8 +5,8 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import Any
 
-from agentctl_core.kernel.errors import Refused
-from agentctl_core.model.types import Assignment, Card, Group, Registry
+from orberad.kernel.errors import Refused
+from orberad.model.types import Assignment, Card, Group, Registry
 
 NOW = 1_900_000_000.0
 

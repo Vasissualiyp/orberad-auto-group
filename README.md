@@ -1,8 +1,8 @@
-# actl-auto-group
+# orberad-auto-group
 
-agentctl-core places agents in groups by rules, by their siblings and by their repository. For the
+Orberad places agents in groups by rules, by their siblings and by their repository. For the
 agents that no rule places, this plugin asks a model you name which group the work belongs to, or
-what a new group should be called. A plugin for [agentctl-core](https://github.com/Vasissualiyp/agentctl-core).
+what a new group should be called. A plugin for [Orberad](https://github.com/Vasissualiyp/orberad).
 
 <img src="docs/screenshots/page.png" width="640" alt="The page Group suggestions: four agents, each with a proposed group, the confidence, the reason and the buttons Accept and Dismiss">
 
@@ -19,7 +19,7 @@ what a new group should be called. A plugin for [agentctl-core](https://github.c
 
 ## What you need
 
-- [agentctl-core](https://github.com/Vasissualiyp/agentctl-core) with plugin interface 1.12 or newer (below 2).
+- [Orberad](https://github.com/Vasissualiyp/orberad) with plugin interface 1.12 or newer (below 2).
 - A model: an OpenAI- or Ollama-compatible HTTP server, or a program such as a coding harness in
   one-shot mode. Without one nothing is suggested.
 - No third-party Python package and no other plugin.
@@ -28,11 +28,11 @@ what a new group should be called. A plugin for [agentctl-core](https://github.c
 
 ## Install
 
-1. [Install agentctl-core](https://github.com/Vasissualiyp/agentctl-core#install).
+1. [Install Orberad](https://github.com/Vasissualiyp/orberad#install).
 2. Add the plugin:
 
    ```sh
-   actl plugin add https://github.com/Vasissualiyp/actl-auto-group
+   orberad plugin add https://github.com/Vasissualiyp/orberad-auto-group
    ```
 
 3. It is off until you turn it on and name a model. With Ollama on the same computer, add to
@@ -50,30 +50,31 @@ what a new group should be called. A plugin for [agentctl-core](https://github.c
    ```
 
    Other servers and harnesses: [docs/model.md](docs/model.md).
-4. Restart the server: `actl web restart`.
-5. See that it works: `actl auto-group` prints the suggestions and, last, the mode, the model and
+
+4. Restart the server: `orberad web restart`.
+5. See that it works: `orberad auto-group` prints the suggestions and, last, the mode, the model and
    the calls of the day. The page is under More > Pages.
 
 ### From a checkout
 
-Name the folder in the config file in place of `actl plugin add`, then restart the server:
+Name the folder in the config file in place of `orberad plugin add`, then restart the server:
 
 ```toml
 [plugins]
-paths = ["~/src/actl-auto-group"]
+paths = ["~/src/orberad-auto-group"]
 ```
 
 ### Update, switch off, remove
 
 ```sh
-actl plugin update auto-group      # for a plugin added from git
-actl plugin disable auto-group     # `actl plugin enable auto-group` turns it on again
-actl plugin remove auto-group      # keeps your settings; --purge deletes its stored data too
-actl web restart                    # after any of these
+orberad plugin update auto-group      # for a plugin added from git
+orberad plugin disable auto-group     # `orberad plugin enable auto-group` turns it on again
+orberad plugin remove auto-group      # keeps your settings; --purge deletes its stored data too
+orberad web restart                    # after any of these
 ```
 
 A checkout named in `[plugins] paths` is updated with `git pull` and removed by taking it out of the
-file. More: [plugins in agentctl-core](https://github.com/Vasissualiyp/agentctl-core/blob/main/docs/plugins.md).
+file. More: [plugins in Orberad](https://github.com/Vasissualiyp/orberad/blob/main/docs/plugins.md).
 
 ## Use it
 
@@ -89,14 +90,14 @@ file. More: [plugins in agentctl-core](https://github.com/Vasissualiyp/agentctl-
 From the command line (an agent may list, but not run, accept or dismiss):
 
 ```
-$ actl auto-group
+$ orberad auto-group
 d1b8c5  box1/fake-fx19  -> docs  [conf 0.86] release notes belong with the documentation
 578175  box2/claude-fx05  -> new group Sample app  [conf 0.82] works in the sample-app project
 mode: suggest, model: http openai a-small-model, calls today: 4/60
 ```
 
-`actl auto-group accept HOST/KEY` moves that agent into the suggested group, and
-`actl auto-group dismiss HOST/KEY` hides the suggestion. `actl auto-group run` makes one pass now, also
+`orberad auto-group accept HOST/KEY` moves that agent into the suggested group, and
+`orberad auto-group dismiss HOST/KEY` hides the suggestion. `orberad auto-group run` makes one pass now, also
 while `enabled` is off; use it from your own scheduler if you want passes without a web server. `run --dry-run` asks the model but stores and
 writes nothing (those calls are not counted). `run` marks each agent `suggested`, `written`,
 `unsure: …`, `failed: …`, `dismissed`, `grouped` (placed meanwhile) or `deferred` (no call left).
@@ -110,22 +111,22 @@ tests.
 
 In `[plugins.auto-group]`.
 
-| Setting | Default | Meaning |
-|---|---|---|
-| `enabled` | `false` | ask in the background |
-| `mode` | `"suggest"` | `"suggest"` or `"auto"` |
-| `min_confidence` | `0.6` | 0 to 1: below it an answer counts as unsure |
-| `auto_min_confidence` | `0.8` | 0 to 1: auto mode moves only from here |
-| `auto_new_groups` | `false` | auto mode may create proposed groups |
-| `max_per_day` | `60` | model calls a day (UTC), 0 to 10000 |
-| `max_per_pass` | `4` | 1 to 50 |
-| `interval_s` | `60` | seconds between passes, 10 to 3600 |
-| `max_groups` | `30` | groups shown to the model, 1 to 100 |
-| `model` (table) | none | see [docs/model.md](docs/model.md); absent or `kind = ""`: nothing is suggested |
+| Setting               | Default     | Meaning                                                                         |
+| --------------------- | ----------- | ------------------------------------------------------------------------------- |
+| `enabled`             | `false`     | ask in the background                                                           |
+| `mode`                | `"suggest"` | `"suggest"` or `"auto"`                                                         |
+| `min_confidence`      | `0.6`       | 0 to 1: below it an answer counts as unsure                                     |
+| `auto_min_confidence` | `0.8`       | 0 to 1: auto mode moves only from here                                          |
+| `auto_new_groups`     | `false`     | auto mode may create proposed groups                                            |
+| `max_per_day`         | `60`        | model calls a day (UTC), 0 to 10000                                             |
+| `max_per_pass`        | `4`         | 1 to 50                                                                         |
+| `interval_s`          | `60`        | seconds between passes, 10 to 3600                                              |
+| `max_groups`          | `30`        | groups shown to the model, 1 to 100                                             |
+| `model` (table)       | none        | see [docs/model.md](docs/model.md); absent or `kind = ""`: nothing is suggested |
 
 The Settings page (the "Settings" link of the plugin on the Plugins page) can change the settings
 above except `[plugins.auto-group.model]`, of which it can change only the model name. A change needs a
-restart of the server. A bad value gives the default, and `actl auto-group` says so.
+restart of the server. A bad value gives the default, and `orberad auto-group` says so.
 
 ## Privacy and security
 
@@ -137,7 +138,7 @@ rule places, and holds:
 - your groups' ids, names, descriptions, keywords, the last part of their rules' paths or project
   names, and up to three tasks of their agents (80 characters each).
 
-It is redacted with core's secret patterns (and `ACTL_REDACT_EXTRA`), which is best effort, and
+It is redacted with core's secret patterns (and `ORBERAD_REDACT_EXTRA`), which is best effort, and
 capped at 4096 bytes. The reply is not trusted: only a JSON object of the exact shape is used, group
 ids are checked against your groups, new names are restricted, and the reason is shown as one line
 of plain text.
@@ -166,17 +167,17 @@ The plugin cannot force a harness to run without tools: see [docs/model.md](docs
 
 ## Development
 
-Python 3.11 or newer and a checkout of agentctl-core. The plugin itself is not installed: the tests
+Python 3.11 or newer and a checkout of orberad. The plugin itself is not installed: the tests
 load it from this directory.
 
 ```sh
 python -m venv .venv && . .venv/bin/activate
-pip install -e "path/to/agentctl-core[dev]"   # pytest, Playwright, ruff
+pip install -e "path/to/orberad[dev]"   # pytest, Playwright, ruff
 playwright install chromium                    # for the browser tests
 
 python -m pytest -q                            # -m "not e2e" leaves the browser tests out
 ruff format --check . && ruff check .
-actl plugin check .
+orberad plugin check .
 ```
 
 ## Licence

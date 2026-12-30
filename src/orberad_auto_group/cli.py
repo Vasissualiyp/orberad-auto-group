@@ -1,4 +1,4 @@
-"""`actl auto-group`: the suggestions, one pass now, accept and dismiss."""
+"""`orberad auto-group`: the suggestions, one pass now, accept and dismiss."""
 
 from __future__ import annotations
 
@@ -7,14 +7,14 @@ import json
 import unicodedata
 from typing import Any, TextIO
 
-from agentctl_core import groups
-from agentctl_core.agents import rails
-from agentctl_core.kernel import text as ktext
-from agentctl_core.kernel.errors import NotFound, Refused
-from agentctl_core.model import ids
+from orberad import groups
+from orberad.agents import rails
+from orberad.kernel import text as ktext
+from orberad.kernel.errors import NotFound, Refused
+from orberad.model import ids
 
-from actl_auto_group.source import Source
-from actl_auto_group.worker import accept, group_name
+from orberad_auto_group.source import Source
+from orberad_auto_group.worker import accept, group_name
 
 NO_MODEL = "no model configured: see [plugins.auto-group.model]"
 
@@ -39,7 +39,7 @@ class Command:
         # an agent must neither spend the owner's model calls nor move agents
         actor = rails.cli_actor()
         if actor.agent is not None:
-            raise Refused("inside_agent", f"an agent cannot run `actl auto-group {args.action}`")
+            raise Refused("inside_agent", f"an agent cannot run `orberad auto-group {args.action}`")
         if args.action == "run":
             return _run(app, args, out)
         if args.action == "accept":

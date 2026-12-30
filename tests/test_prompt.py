@@ -5,10 +5,10 @@ from __future__ import annotations
 import json
 
 import pytest
-from agentctl_core.model.types import Registry
+from orberad.model.types import Registry
 
-from actl_auto_group import prompt
 from fakes.fleet import group, record
+from orberad_auto_group import prompt
 
 REG = Registry(groups=(group("g-demo", "Demo work"), group("g-old", "Old", archived=True)))
 

@@ -8,13 +8,13 @@ from __future__ import annotations
 from collections.abc import Callable, Iterator, Mapping
 from typing import Any
 
-from agentctl_core import groups
-from agentctl_core.hosts import fleet
-from agentctl_core.kernel import redact
-from agentctl_core.kernel.errors import NotFound
-from agentctl_core.model import ids
-from agentctl_core.model.codec import to_dict
-from agentctl_core.model.types import Actor, Card, Registry
+from orberad import groups
+from orberad.hosts import fleet
+from orberad.kernel import redact
+from orberad.kernel.errors import NotFound
+from orberad.model import ids
+from orberad.model.codec import to_dict
+from orberad.model.types import Actor, Card, Registry
 
 
 def is_live(card: Card) -> bool:

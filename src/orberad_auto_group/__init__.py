@@ -14,8 +14,8 @@ class App:
     """What the worker, the routes and the command share; the service "auto-group.app"."""
 
     def __init__(self, api: Any) -> None:
-        from actl_auto_group import config, oneshot
-        from actl_auto_group.store import State
+        from orberad_auto_group import config, oneshot
+        from orberad_auto_group.store import State
 
         self.api = api
         self.settings = config.parse(api.settings)
@@ -31,23 +31,23 @@ class App:
         self.config = booted.config
 
     def hub_name(self) -> str:
-        from agentctl_core.model import ids
+        from orberad.model import ids
 
         return str(self.config.get("fleet.hub", "") or ids.own_host(self.config))
 
     def is_hub(self) -> bool:
-        from agentctl_core.model import ids
+        from orberad.model import ids
 
         return self.hub_name() == ids.own_host(self.config)
 
     def publish(self, data: dict[str, Any]) -> None:
-        from agentctl_core.model.types import Event
+        from orberad.model.types import Event
 
         self.api.bus.publish(Event("auto-group.changed", data))
 
     def make_pass(self) -> Any:
-        from actl_auto_group.source import Source
-        from actl_auto_group.worker import Pass
+        from orberad_auto_group.source import Source
+        from orberad_auto_group.worker import Pass
 
         return Pass(
             self.settings,
@@ -78,7 +78,7 @@ class Contributor:
     optional: tuple[str, ...] = ()
 
     def register(self, api: Any) -> None:
-        from agentctl_core.kernel.contrib import (
+        from orberad.kernel.contrib import (
             AssetBundle,
             CliCommand,
             SettingsSchema,
@@ -86,7 +86,7 @@ class Contributor:
             Worker,
         )
 
-        from actl_auto_group import config, web
+        from orberad_auto_group import config, web
 
         app = App(api)
         api.on_ready(app.ready)
@@ -102,7 +102,7 @@ class Contributor:
         command = CliCommand(
             "auto-group",
             "model suggestions for agents no rule places",
-            "actl_auto_group.cli:Command",
+            "orberad_auto_group.cli:Command",
             inside_agent="allow",
         )
         contribute("core.cli", command)

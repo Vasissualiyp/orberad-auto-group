@@ -6,16 +6,16 @@ from collections.abc import Callable, Mapping
 from logging import Logger
 from typing import Any
 
-from agentctl_core.kernel import clock, redact
-from agentctl_core.kernel.errors import ActlError, NotFound, Refused
-from agentctl_core.model import ids
-from agentctl_core.model.types import Actor, Card, Registry
+from orberad.kernel import clock, redact
+from orberad.kernel.errors import NotFound, OrberadError, Refused
+from orberad.model import ids
+from orberad.model.types import Actor, Card, Registry
 
-from actl_auto_group import prompt
-from actl_auto_group.config import Settings
-from actl_auto_group.oneshot import OneShotError
-from actl_auto_group.source import Source, is_candidate
-from actl_auto_group.store import State
+from orberad_auto_group import prompt
+from orberad_auto_group.config import Settings
+from orberad_auto_group.oneshot import OneShotError
+from orberad_auto_group.source import Source, is_candidate
+from orberad_auto_group.store import State
 
 LOG_EVERY_S = 600.0
 MEMBER_TASKS = 3  # as many as `prompt.groups_input` shows
@@ -245,7 +245,7 @@ class Pass:
             # stored as a guess: rules rank above it, and a move by hand is never replaced
             extra = {"source": "auto", "why": suggestion["why"]}
             gid, after = place(self.source, ref, suggestion, self.actor, reg, extra=extra)
-        except ActlError as error:
+        except OrberadError as error:
             self.log.warning("cannot move %s: %s", ref, error)
             return False
         stored = after.assign.get(ref)

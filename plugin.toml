@@ -25,4 +25,4 @@ files = ["<state>/plugins/auto-group/state.json", "a key file named by model.key
 programs = ["the command named in model.command, when set (e.g. a coding harness in one-shot mode)"]
 
 [entry]
-python = "actl_auto_group:contributor"
+python = "orberad_auto_group:contributor"

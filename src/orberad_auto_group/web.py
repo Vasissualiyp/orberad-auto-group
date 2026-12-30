@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from typing import Any
 
-from agentctl_core.kernel.contrib import Policy, Route
-from agentctl_core.kernel.errors import NotFound, Refused
+from orberad.kernel.contrib import Policy, Route
+from orberad.kernel.errors import NotFound, Refused
 
-from actl_auto_group.source import Source, is_candidate
-from actl_auto_group.worker import accept, group_name
+from orberad_auto_group.source import Source, is_candidate
+from orberad_auto_group.worker import accept, group_name
 
 ROUTE_MAX = 200
 BASE = "/api/x/auto-group/"

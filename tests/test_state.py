@@ -5,11 +5,11 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from agentctl_core.kernel.store import JsonStore
-from agentctl_core.model.types import Registry
+from orberad.kernel.store import JsonStore
+from orberad.model.types import Registry
 
-from actl_auto_group.store import State
 from fakes.fleet import NOW, group
+from orberad_auto_group.store import State
 
 REG = Registry(groups=(group("g-demo", "Demo work"),))
 

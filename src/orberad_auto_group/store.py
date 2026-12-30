@@ -8,10 +8,10 @@ from collections.abc import Callable, Collection
 from datetime import UTC, datetime
 from typing import Any
 
-from agentctl_core.kernel.store import JsonStore
-from agentctl_core.model.types import Registry
+from orberad.kernel.store import JsonStore
+from orberad.model.types import Registry
 
-from actl_auto_group.prompt import live_groups
+from orberad_auto_group.prompt import live_groups
 
 ACCEPTED_TTL_S = 30 * 86400.0
 UNSURE_TTL_S = 86400.0

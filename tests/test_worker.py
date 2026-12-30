@@ -8,16 +8,16 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
-from agentctl_core.kernel.config import Config
-from agentctl_core.kernel.errors import NotFound, Refused
-from agentctl_core.kernel.store import JsonStore
-from agentctl_core.model.types import Actor, Assignment, Registry
+from orberad.kernel.config import Config
+from orberad.kernel.errors import NotFound, Refused
+from orberad.kernel.store import JsonStore
+from orberad.model.types import Actor, Assignment, Registry
 
-from actl_auto_group import App, config
-from actl_auto_group.oneshot import OneShotError
-from actl_auto_group.store import State
-from actl_auto_group.worker import Pass, accept
 from fakes.fleet import NOW, FakeSource, card, group, record
+from orberad_auto_group import App, config
+from orberad_auto_group.oneshot import OneShotError
+from orberad_auto_group.store import State
+from orberad_auto_group.worker import Pass, accept
 
 MODEL = {"kind": "http", "url": "http://127.0.0.1:1", "model": "a-small-model"}
 

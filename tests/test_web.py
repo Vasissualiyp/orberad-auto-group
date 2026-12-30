@@ -7,13 +7,13 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
-from agentctl_core.kernel.config import Config
-from agentctl_core.kernel.errors import NotFound, Refused
-from agentctl_core.kernel.store import JsonStore
-from agentctl_core.model.types import Actor, Assignment, Registry
+from orberad.kernel.config import Config
+from orberad.kernel.errors import NotFound, Refused
+from orberad.kernel.store import JsonStore
+from orberad.model.types import Actor, Assignment, Registry
 
-from actl_auto_group import App, web
 from fakes.fleet import NOW, card, group, record
+from orberad_auto_group import App, web
 
 PERSON = Actor("web", human=True, via="click")
 

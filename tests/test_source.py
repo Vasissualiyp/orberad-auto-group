@@ -7,13 +7,13 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
-from agentctl_core import groups
-from agentctl_core.agents import records
-from agentctl_core.model.types import Actor, Agent, Registry
-from agentctl_core.testing.agents import make_context
+from orberad import groups
+from orberad.agents import records
+from orberad.model.types import Actor, Agent, Registry
+from orberad.testing.agents import make_context
 
-from actl_auto_group.source import Source, is_candidate
 from fakes.fleet import card, group, record
+from orberad_auto_group.source import Source, is_candidate
 
 
 class Backend:

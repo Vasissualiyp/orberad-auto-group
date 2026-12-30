@@ -13,9 +13,9 @@ import pytest
 
 pytest.importorskip("playwright.sync_api")
 
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.testing import browser, plugins
-from agentctl_core.testing.web import PERSON, ServerProcess
+from orberad.kernel.paths import Paths
+from orberad.testing import browser, plugins
+from orberad.testing.web import PERSON, ServerProcess
 from playwright.sync_api import expect
 
 from fakes.model import FakeModel, demo
@@ -42,21 +42,21 @@ def test_the_badge_comes_and_goes_on_an_open_list(tmp_path: Path, real_tmux_bin:
         return demo(system)
 
     home = plugins.home_with(TREE)
-    # the isolation fixture ends the tmux server of its own ACTL_HOME only
-    env = {**os.environ, "ACTL_HOME": str(home), "ACTL_TMUX_BIN": real_tmux_bin}
+    # the isolation fixture ends the tmux server of its own ORBERAD_HOME only
+    env = {**os.environ, "ORBERAD_HOME": str(home), "ORBERAD_TMUX_BIN": real_tmux_bin}
     work = tmp_path / "work"
     work.mkdir()
 
-    def actl(*args: str) -> None:
+    def orberad(*args: str) -> None:
         command = [sys.executable, "-P", "-c", PERSON, *args]
         subprocess.run(command, env=env, check=True, timeout=60)
 
     with FakeModel(held) as model:
         Paths.from_env(env).config_file.write_text(CONFIG.format(url=model.url))
-        actl("new", "-k", "fake", "-C", str(work), "sort the scratch notes")
+        orberad("new", "-k", "fake", "-C", str(work), "sort the scratch notes")
         try:
             with (
-                ServerProcess(env={"ACTL_HOME": str(home)}) as server,
+                ServerProcess(env={"ORBERAD_HOME": str(home)}) as server,
                 browser.browser_page(viewport=browser.DESKTOP) as page,
             ):
                 watch = browser.watch_console(page)
@@ -68,7 +68,7 @@ def test_the_badge_comes_and_goes_on_an_open_list(tmp_path: Path, real_tmux_bin:
                 # the list paints by itself only every 30 s
                 expect(badge).to_be_visible(timeout=10_000)
                 ref = page.locator(".card[data-ref]").first.get_attribute("data-ref")
-                actl("auto-group", "accept", ref)
+                orberad("auto-group", "accept", ref)
                 expect(badge).to_have_count(0, timeout=10_000)
                 browser.assert_clean(watch)
         finally:
@@ -78,5 +78,5 @@ def test_the_badge_comes_and_goes_on_an_open_list(tmp_path: Path, real_tmux_bin:
 
 def _end_tmux(env: dict, tmux: str) -> None:
     ident = json.loads((Paths.from_env(env).state_dir / "instance.json").read_text())["id"]
-    socket = Path(f"/tmp/actl-{os.getuid()}") / f"{ident}.sock"
+    socket = Path(f"/tmp/orberad-{os.getuid()}") / f"{ident}.sock"
     subprocess.run([tmux, "-S", str(socket), "kill-server"], capture_output=True, check=False)
